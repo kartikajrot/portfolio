@@ -37,6 +37,51 @@ const MAX_SECTIONS = TOTAL_FOREGROUND_WIDTH / SCREEN_WIDTH - 1;
 // so no ElevenLabs usage/cost is incurred.
 const AI_ENABLED = false;
 
+// Muted, warm-neutral palette that morphs smoothly as you scroll
+// (Patrick Heng-inspired). One entry per section in SECTIONS order.
+const SECTION_COLORS = [
+  "#e7d9c7", // hero — warm sand
+  "#d9dcd0", // devops — soft sage
+  "#e6dccc", // competencies + diconium — oat
+  "#e1d1c1", // akelius — warm clay
+  "#d5d8d1", // amadeus — cool greige
+  "#dcd3db", // inria + pec — dusty lavender
+  "#e8ddc9", // services — warm oat
+  "#ecdcc8", // keep — pale peach
+  "#e4d0c9", // creative — muted rose
+  "#d6dccd", // philosophy — pale sage
+  "#ded4c6", // gallery — stone
+  "#e3ccb8", // aerial — soft terracotta
+];
+
+// Wayfinding nav. `p` is the scroll-progress target; `span` is how many
+// sections the label stays highlighted for.
+const NAV_ITEMS = [
+  { label: "Intro", p: 0, span: 2 },
+  { label: "Expertise", p: 2, span: 1 },
+  { label: "Experience", p: 3, span: 3 },
+  { label: "Services", p: 6, span: 2 },
+  { label: "Creative", p: 8, span: 2 },
+  { label: "Aerial", p: 10, span: 2 },
+];
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+// Interpolate the background color for a given scroll progress.
+function sectionColorAt(progress) {
+  const max = SECTION_COLORS.length - 1;
+  const t = Math.max(0, Math.min(max, progress));
+  const i = Math.floor(t);
+  const f = t - i;
+  const a = hexToRgb(SECTION_COLORS[i]);
+  const b = hexToRgb(SECTION_COLORS[Math.min(i + 1, max)]);
+  const c = a.map((v, k) => Math.round(v + (b[k] - v) * f));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -377,11 +422,11 @@ function Scene({ progressRef, pointerEnabled = true }) {
 
   const devopsOffset = SECTION_SPACING;
   const devopsCircles = [
-    { position: [devopsOffset + 2.6, 2.8, 0], radius: 2.3, color: "#ffa726" },
-    { position: [devopsOffset + 11.6, 2.4, 0], radius: 3.1, color: "#8a4bdb" },
-    { position: [devopsOffset + 8.2, -3.2, 0], radius: 2.1, color: "#ff3c16" },
-    { position: [devopsOffset + 11.8, -1.5, 0], radius: 0.24, color: "#ff3c16" },
-    { position: [devopsOffset + 5.6, -1.2, 0], radius: 0.45, color: "#111" },
+    { position: [devopsOffset + 2.6, 2.8, 0], radius: 2.3, color: "#d6a066" },
+    { position: [devopsOffset + 11.6, 2.4, 0], radius: 3.1, color: "#a892b8" },
+    { position: [devopsOffset + 8.2, -3.2, 0], radius: 2.1, color: "#cc6a4d" },
+    { position: [devopsOffset + 11.8, -1.5, 0], radius: 0.24, color: "#cc6a4d" },
+    { position: [devopsOffset + 5.6, -1.2, 0], radius: 0.45, color: "#a89a8a" },
   ];
 
   const comboOffset = SECTION_SPACING * 2; // competencies + diconium
@@ -396,23 +441,23 @@ function Scene({ progressRef, pointerEnabled = true }) {
   const aerialOffset = SECTION_SPACING * 10;
 
   const extraCircles = [
-    { position: [comboOffset + 7.0, 4.2, 0], radius: 2.0, color: "#9bb8c9" },
-    { position: [comboOffset + 7.8, -2.4, 0], radius: 1.8, color: "#111" },
-    { position: [akeliusOffset + 3.0, 3.4, 0], radius: 2.4, color: "#ffa726" },
-    { position: [akeliusOffset + 8.6, -3.0, 0], radius: 2.0, color: "#8a4bdb" },
-    { position: [akeliusOffset + 9.2, 2.2, 0], radius: 0.9, color: "#111" },
-    { position: [amadeusOffset + 6.8, -2.4, 0], radius: 1.8, color: "#ff3c16" },
-    { position: [amadeusOffset + 4.2, 2.6, 0], radius: 2.2, color: "#ffa726" },
-    { position: [inriaOffset + 4.8, 2.4, 0], radius: 2.6, color: "#c661d5" },
-    { position: [servicesOffset + 2.2, 3.8, 0], radius: 2.4, color: "#6da3c2" },
-    // { position: [servicesOffset + 6.2, -2.2, 0], radius: 2.2, color: "#111" },
-    // { position: [servicesOffset + 9.8, 1.6, 0], radius: 1.6, color: "#ff3c16" },
-    { position: [servicesOffset + 0.8, -2.4, 0], radius: 1.0, color: "#ffa726" },
-    { position: [servicesOffset + 7.1, -4.2, 0], radius: 2.2, color: "#9b59b6" },
-    { position: [aerialOffset + 4.8, 2.6, 0], radius: 2.2, color: "#ff3c16" },
-    { position: [aerialOffset + 1.6, -2.6, 0], radius: 1.8, color: "#ffa726" },
-    { position: [aerialOffset + 8.4, -1.6, 0], radius: 1.4, color: "#9bb8c9" },
-    { position: [creativeOffset + 6.2, 2.8, 0], radius: 2.8, color: "#ff3c16" },
+    { position: [comboOffset + 7.0, 4.2, 0], radius: 2.0, color: "#a7b3ab" },
+    { position: [comboOffset + 7.8, -2.4, 0], radius: 1.8, color: "#a89a8a" },
+    { position: [akeliusOffset + 3.0, 3.4, 0], radius: 2.4, color: "#d6a066" },
+    { position: [akeliusOffset + 8.6, -3.0, 0], radius: 2.0, color: "#a892b8" },
+    { position: [akeliusOffset + 9.2, 2.2, 0], radius: 0.9, color: "#a89a8a" },
+    { position: [amadeusOffset + 6.8, -2.4, 0], radius: 1.8, color: "#cc6a4d" },
+    { position: [amadeusOffset + 4.2, 2.6, 0], radius: 2.2, color: "#d6a066" },
+    { position: [inriaOffset + 4.8, 2.4, 0], radius: 2.6, color: "#b892b3" },
+    { position: [servicesOffset + 2.2, 3.8, 0], radius: 2.4, color: "#8ca7a9" },
+    // { position: [servicesOffset + 6.2, -2.2, 0], radius: 2.2, color: "#a89a8a" },
+    // { position: [servicesOffset + 9.8, 1.6, 0], radius: 1.6, color: "#cc6a4d" },
+    { position: [servicesOffset + 0.8, -2.4, 0], radius: 1.0, color: "#d6a066" },
+    { position: [servicesOffset + 7.1, -4.2, 0], radius: 2.2, color: "#9d89ab" },
+    { position: [aerialOffset + 4.8, 2.6, 0], radius: 2.2, color: "#cc6a4d" },
+    { position: [aerialOffset + 1.6, -2.6, 0], radius: 1.8, color: "#d6a066" },
+    { position: [aerialOffset + 8.4, -1.6, 0], radius: 1.4, color: "#a7b3ab" },
+    { position: [creativeOffset + 6.2, 2.8, 0], radius: 2.8, color: "#cc6a4d" },
   ];
 
   const allColliders = [
@@ -428,7 +473,7 @@ function Scene({ progressRef, pointerEnabled = true }) {
           key={`hero-${idx}`}
           position={circle.position}
           radius={circle.radius}
-          color="#111"
+          color={idx % 2 === 0 ? "#cbb9a4" : "#d3c3af"}
           pointerEnabled={pointerEnabled}
         />
       ))}
@@ -456,28 +501,28 @@ function Scene({ progressRef, pointerEnabled = true }) {
       <WobbleShape position={[amadeusOffset + 9.6, 2.6, 0]}>
         <mesh rotation={[0, 0, 0.8]}>
           <coneGeometry args={[1.6, 1.8, 3]} />
-          <meshBasicMaterial color="#ff3c16" />
+          <meshBasicMaterial color="#cc6a4d" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[keepOffset + 2.6, -2.8, 0]}>
         <mesh rotation={[0, 0, 0.35]}>
           <planeGeometry args={[2.6, 2.6]} />
-          <meshBasicMaterial color="#9bb8c9" />
+          <meshBasicMaterial color="#a7b3ab" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[keepOffset + 4.8, 3.2, 0]}>
         <mesh rotation={[0, 0, -0.45]}>
           <coneGeometry args={[2.6, 2.8, 3]} />
-          <meshBasicMaterial color="#e9a7c8" />
+          <meshBasicMaterial color="#d8b5bb" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[creativeOffset + 2.4, -2.4, 0]}>
         <mesh rotation={[0, 0, -0.3]}>
           <coneGeometry args={[2, 2.2, 3]} />
-          <meshBasicMaterial color="#9b59b6" />
+          <meshBasicMaterial color="#9d89ab" />
         </mesh>
       </WobbleShape>
 
@@ -507,7 +552,7 @@ function WiggleTitle({ textLines, emphasis = false, overlap = false, className =
     fullText.split("").map(() => "#fff")
   );
   const intervalRef = useRef(null);
-  const palette = ["#ff3c16", "#ffa726", "#8a4bdb", "#f4b1ff", "#ffffff"];
+  const palette = ["#cc6a4d", "#d6a066", "#a892b8", "#f4b1ff", "#ffffff"];
 
   const startShuffle = () => {
     if (intervalRef.current) return;
@@ -612,7 +657,7 @@ function KeepScroll({ pointerEnabled = true }) {
       canvas.addEventListener("mouseleave", onLeave);
     }
 
-    const colors = ["#ff3c16", "#ffa726", "#8a4bdb", "#f4b1ff", "#9bb8c9"];
+    const colors = ["#cc6a4d", "#d6a066", "#a892b8", "#f4b1ff", "#a7b3ab"];
     const centerX = () => width / 2;
     const centerY = () => height / 2;
     const radius = () => Math.min(width, height) * 0.46;
@@ -1079,9 +1124,6 @@ export default function App() {
             <div className="band-title">PROFESSIONAL EXPERIENCE</div>
             <div className="band-title">(and some Personal Bits)</div>
             <div className="band-sub">2018 - Present</div>
-            <div className="band-footer">
-              <span>Work , About</span>
-            </div>
           </div>
           <div className="devops-main">
             <WiggleTitle textLines={["DevOps"]} emphasis />
@@ -1122,7 +1164,7 @@ export default function App() {
           </div>
 
           <div className="screen-card elastic-ui dense-card diconium-card">
-            <h2>Diconium</h2>
+            <h2>Diconium <span className="current-pill">Current</span></h2>
             <p>Senior Platform Engineer</p>
             <p className="date-line">May 2026 - Present · Berlin, Germany</p>
             <div className="dense-block">
@@ -1488,7 +1530,7 @@ export default function App() {
 
       <section className="mobile-section">
         <div className="mobile-card">
-          <h2>Diconium · Senior Platform Engineer</h2>
+          <h2>Diconium · Senior Platform Engineer <span className="current-pill">Current</span></h2>
           <p className="date-line">May 2026 – Present · Berlin</p>
           <ul>
             <li>Manage a multi-cluster Rancher (Kubernetes) fleet and platform operations.</li>
@@ -1928,9 +1970,11 @@ export default function App() {
     </div>
   ) : null;
 
+  const morphColor = sectionColorAt(progress);
+
   if (isMobile) {
     return (
-      <div className="mobile-page">
+      <div className="mobile-page" style={{ backgroundColor: morphColor }}>
         <Canvas
           className="mobile-canvas"
           camera={{ position: [0, 0, 10], fov: 50 }}
@@ -1947,6 +1991,7 @@ export default function App() {
 
   return (
     <div className="world">
+      <div className="morph-bg" style={{ backgroundColor: morphColor }} />
       <div
         className="world-track background-track"
         style={{
@@ -1970,6 +2015,30 @@ export default function App() {
       >
         {foregroundSections}
       </div>
+
+      <nav className="scroll-nav" aria-label="Sections">
+        {NAV_ITEMS.map((item) => {
+          const active =
+            progress >= item.p - 0.5 &&
+            progress < item.p + (item.span ?? 1) - 0.5;
+          return (
+            <button
+              key={item.label}
+              type="button"
+              className={`scroll-nav-item${active ? " is-active" : ""}`}
+              onClick={() => {
+                targetRef.current = clamp(item.p, 0, MAX_SECTIONS);
+              }}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+        <span
+          className="scroll-nav-progress"
+          style={{ width: `${(progress / MAX_SECTIONS) * 100}%` }}
+        />
+      </nav>
 
       {reelModal}
       {aiModal}
