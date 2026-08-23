@@ -274,9 +274,9 @@ canvas {
 .hero-tagline {
   font-size: 20px;
   color: #fff;
-  padding-left: 690px;
+  padding-left: 160px;
   letter-spacing: 2px;
-  margin-top: 16px;
+  margin-top: 26px;
 }
 
 .hero-footer {
@@ -569,7 +569,7 @@ canvas {
 
 @media (max-width: 1800px), (max-height: 1200px) {
   .combo-screen .diconium-card {
-    bottom: 6vh;
+    bottom: 11vh;
     max-width: 520px;
     transform: scale(0.95);
     transform-origin: bottom right;
@@ -626,13 +626,10 @@ canvas {
   font-size: 64px;
 }
 
-.services-title--split .title-block:nth-child(1) {
-  font-size: 78px;
-  padding: 14px 22px;
-}
-
-.services-title--split .title-block:nth-child(2) {
-  font-size: 68px;
+/* Responsive so the title scales down to stay on one line on narrow
+   screens instead of wrapping. */
+.services-title--split .title-block {
+  font-size: clamp(30px, 5.6vw, 78px);
   padding: 14px 22px;
   margin-left: 0;
   margin-top: 2px;
@@ -644,6 +641,9 @@ canvas {
   transform: translateY(-6vh);
   align-self: center;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .services-title-wrap p {

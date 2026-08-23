@@ -358,8 +358,15 @@ function Scene({ progressRef, pointerEnabled = true }) {
     const ajrotEl = document.getElementById("ajrot-text");
 
     if (kartikEl && ajrotEl) {
-      const kartikRect = kartikEl.getBoundingClientRect();
-      const ajrotRect = ajrotEl.getBoundingClientRect();
+      // Measure the actual glyph bounds (not the full-width block element),
+      // so the underlines track the real width of each word.
+      const measureText = (el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect();
+      };
+      const kartikRect = measureText(kartikEl);
+      const ajrotRect = measureText(ajrotEl);
 
       const kartikY =
         -(kartikRect.bottom / size.height) * viewport.height +
@@ -382,12 +389,12 @@ function Scene({ progressRef, pointerEnabled = true }) {
 
       setLinePositions({
         line1: {
-          start: [kartikStartX + 1.2, kartikY - 0.1, 0],
+          start: [kartikStartX, kartikY - 0.1, 0],
           end: [kartikEndX, kartikY - 0.1, 0],
         },
         line2: {
           start: [ajrotStartX, ajrotY - 0.1, 0],
-          end: [ajrotEndX - 2.4, ajrotY - 0.1, 0],
+          end: [ajrotEndX, ajrotY - 0.1, 0],
         },
       });
     }
@@ -422,11 +429,11 @@ function Scene({ progressRef, pointerEnabled = true }) {
 
   const devopsOffset = SECTION_SPACING;
   const devopsCircles = [
-    { position: [devopsOffset + 2.6, 2.8, 0], radius: 2.3, color: "#d6a066" },
-    { position: [devopsOffset + 11.6, 2.4, 0], radius: 3.1, color: "#a892b8" },
-    { position: [devopsOffset + 8.2, -3.2, 0], radius: 2.1, color: "#cc6a4d" },
-    { position: [devopsOffset + 11.8, -1.5, 0], radius: 0.24, color: "#cc6a4d" },
-    { position: [devopsOffset + 5.6, -1.2, 0], radius: 0.45, color: "#a89a8a" },
+    { position: [devopsOffset + 2.6, 2.8, 0], radius: 2.3, color: "#ffa726" },
+    { position: [devopsOffset + 11.6, 2.4, 0], radius: 3.1, color: "#8a4bdb" },
+    { position: [devopsOffset + 8.2, -3.2, 0], radius: 2.1, color: "#ff3c16" },
+    { position: [devopsOffset + 11.8, -1.5, 0], radius: 0.24, color: "#ff3c16" },
+    { position: [devopsOffset + 5.6, -1.2, 0], radius: 0.45, color: "#111" },
   ];
 
   const comboOffset = SECTION_SPACING * 2; // competencies + diconium
@@ -441,23 +448,23 @@ function Scene({ progressRef, pointerEnabled = true }) {
   const aerialOffset = SECTION_SPACING * 10;
 
   const extraCircles = [
-    { position: [comboOffset + 7.0, 4.2, 0], radius: 2.0, color: "#a7b3ab" },
-    { position: [comboOffset + 7.8, -2.4, 0], radius: 1.8, color: "#a89a8a" },
-    { position: [akeliusOffset + 3.0, 3.4, 0], radius: 2.4, color: "#d6a066" },
-    { position: [akeliusOffset + 8.6, -3.0, 0], radius: 2.0, color: "#a892b8" },
-    { position: [akeliusOffset + 9.2, 2.2, 0], radius: 0.9, color: "#a89a8a" },
-    { position: [amadeusOffset + 6.8, -2.4, 0], radius: 1.8, color: "#cc6a4d" },
-    { position: [amadeusOffset + 4.2, 2.6, 0], radius: 2.2, color: "#d6a066" },
-    { position: [inriaOffset + 4.8, 2.4, 0], radius: 2.6, color: "#b892b3" },
-    { position: [servicesOffset + 2.2, 3.8, 0], radius: 2.4, color: "#8ca7a9" },
-    // { position: [servicesOffset + 6.2, -2.2, 0], radius: 2.2, color: "#a89a8a" },
-    // { position: [servicesOffset + 9.8, 1.6, 0], radius: 1.6, color: "#cc6a4d" },
-    { position: [servicesOffset + 0.8, -2.4, 0], radius: 1.0, color: "#d6a066" },
-    { position: [servicesOffset + 7.1, -4.2, 0], radius: 2.2, color: "#9d89ab" },
-    { position: [aerialOffset + 4.8, 2.6, 0], radius: 2.2, color: "#cc6a4d" },
-    { position: [aerialOffset + 1.6, -2.6, 0], radius: 1.8, color: "#d6a066" },
-    { position: [aerialOffset + 8.4, -1.6, 0], radius: 1.4, color: "#a7b3ab" },
-    { position: [creativeOffset + 6.2, 2.8, 0], radius: 2.8, color: "#cc6a4d" },
+    { position: [comboOffset + 7.0, 4.2, 0], radius: 2.0, color: "#9bb8c9" },
+    { position: [comboOffset + 7.8, -2.4, 0], radius: 1.8, color: "#111" },
+    { position: [akeliusOffset + 3.0, 3.4, 0], radius: 2.4, color: "#ffa726" },
+    { position: [akeliusOffset + 8.6, -3.0, 0], radius: 2.0, color: "#8a4bdb" },
+    { position: [akeliusOffset + 9.2, 2.2, 0], radius: 0.9, color: "#111" },
+    { position: [amadeusOffset + 6.8, -2.4, 0], radius: 1.8, color: "#ff3c16" },
+    { position: [amadeusOffset + 4.2, 2.6, 0], radius: 2.2, color: "#ffa726" },
+    { position: [inriaOffset + 4.8, 2.4, 0], radius: 2.6, color: "#c661d5" },
+    { position: [servicesOffset + 2.2, 3.8, 0], radius: 2.4, color: "#6da3c2" },
+    // { position: [servicesOffset + 6.2, -2.2, 0], radius: 2.2, color: "#111" },
+    // { position: [servicesOffset + 9.8, 1.6, 0], radius: 1.6, color: "#ff3c16" },
+    { position: [servicesOffset + 0.8, -2.4, 0], radius: 1.0, color: "#ffa726" },
+    { position: [servicesOffset + 7.1, -4.2, 0], radius: 2.2, color: "#9b59b6" },
+    { position: [aerialOffset + 4.8, 2.6, 0], radius: 2.2, color: "#ff3c16" },
+    { position: [aerialOffset + 1.6, -2.6, 0], radius: 1.8, color: "#ffa726" },
+    { position: [aerialOffset + 8.4, -1.6, 0], radius: 1.4, color: "#9bb8c9" },
+    { position: [creativeOffset + 6.2, 2.8, 0], radius: 2.8, color: "#ff3c16" },
   ];
 
   const allColliders = [
@@ -501,28 +508,28 @@ function Scene({ progressRef, pointerEnabled = true }) {
       <WobbleShape position={[amadeusOffset + 9.6, 2.6, 0]}>
         <mesh rotation={[0, 0, 0.8]}>
           <coneGeometry args={[1.6, 1.8, 3]} />
-          <meshBasicMaterial color="#cc6a4d" />
+          <meshBasicMaterial color="#ff3c16" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[keepOffset + 2.6, -2.8, 0]}>
         <mesh rotation={[0, 0, 0.35]}>
           <planeGeometry args={[2.6, 2.6]} />
-          <meshBasicMaterial color="#a7b3ab" />
+          <meshBasicMaterial color="#9bb8c9" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[keepOffset + 4.8, 3.2, 0]}>
         <mesh rotation={[0, 0, -0.45]}>
           <coneGeometry args={[2.6, 2.8, 3]} />
-          <meshBasicMaterial color="#d8b5bb" />
+          <meshBasicMaterial color="#e9a7c8" />
         </mesh>
       </WobbleShape>
 
       <WobbleShape position={[creativeOffset + 2.4, -2.4, 0]}>
         <mesh rotation={[0, 0, -0.3]}>
           <coneGeometry args={[2, 2.2, 3]} />
-          <meshBasicMaterial color="#9d89ab" />
+          <meshBasicMaterial color="#9b59b6" />
         </mesh>
       </WobbleShape>
 
@@ -552,7 +559,7 @@ function WiggleTitle({ textLines, emphasis = false, overlap = false, className =
     fullText.split("").map(() => "#fff")
   );
   const intervalRef = useRef(null);
-  const palette = ["#cc6a4d", "#d6a066", "#a892b8", "#f4b1ff", "#ffffff"];
+  const palette = ["#ff3c16", "#ffa726", "#8a4bdb", "#f4b1ff", "#ffffff"];
 
   const startShuffle = () => {
     if (intervalRef.current) return;
@@ -657,7 +664,7 @@ function KeepScroll({ pointerEnabled = true }) {
       canvas.addEventListener("mouseleave", onLeave);
     }
 
-    const colors = ["#cc6a4d", "#d6a066", "#a892b8", "#f4b1ff", "#a7b3ab"];
+    const colors = ["#ff3c16", "#ffa726", "#8a4bdb", "#f4b1ff", "#9bb8c9"];
     const centerX = () => width / 2;
     const centerY = () => height / 2;
     const radius = () => Math.min(width, height) * 0.46;
@@ -1126,8 +1133,7 @@ export default function App() {
             <div className="band-sub">2018 - Present</div>
           </div>
           <div className="devops-main">
-            <WiggleTitle textLines={["Senior"]} emphasis />
-            <WiggleTitle textLines={["DevOps"]} emphasis />
+            <WiggleTitle textLines={["Senior DevOps"]} emphasis />
             <WiggleTitle textLines={["Engineer"]} emphasis />
             <div className="devops-tagline">
               8+ years architecting cloud platforms, infrastructure strategy, and reliability.
@@ -1509,9 +1515,8 @@ export default function App() {
 
       <section className="mobile-section mobile-devops">
         <div className="mobile-title-stack mobile-title-stack--aligned">
-          <div className="mobile-title">Senior</div>
-          <div className="mobile-title mobile-title--offset">DevOps</div>
-          <div className="mobile-title">Engineer</div>
+          <div className="mobile-title">Senior DevOps</div>
+          <div className="mobile-title mobile-title--offset">Engineer</div>
         </div>
         <p className="mobile-lede">
           8+ years architecting cloud platforms, infrastructure strategy, and reliability. Expert in Kubernetes at scale,
