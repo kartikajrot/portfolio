@@ -28,6 +28,10 @@ const TOTAL_FOREGROUND_WIDTH =
 const TOTAL_BACKGROUND_WIDTH =
   SECTIONS.length * SCREEN_WIDTH - TIGHT_BACKGROUND_COUNT * TIGHT_AMOUNT;
 const MAX_SECTIONS = TOTAL_FOREGROUND_WIDTH / SCREEN_WIDTH - 1;
+// Seamless infinite-scroll loop length, in progress units (one full pass of
+// the foreground track). Content and shapes are duplicated one loop apart so
+// wrapping progress by ±LOOP_UNITS is visually invisible.
+const LOOP_UNITS = TOTAL_FOREGROUND_WIDTH / SCREEN_WIDTH;
 
 // "Talk to my AI" voice feature (ElevenLabs Conversational AI).
 // Disabled for now because the free ElevenLabs tier only allows ~10–15 min of
@@ -70,14 +74,16 @@ function hexToRgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-// Interpolate the background color for a given scroll progress.
+// Interpolate the background color for a given scroll progress. Wraps around
+// the loop (last color blends back to the first) so the morph is seamless.
 function sectionColorAt(progress) {
-  const max = SECTION_COLORS.length - 1;
-  const t = Math.max(0, Math.min(max, progress));
-  const i = Math.floor(t);
-  const f = t - i;
+  const n = SECTION_COLORS.length;
+  const t = ((((progress / LOOP_UNITS) % 1) + 1) % 1) * n; // 0..n, wraps
+  const i = Math.floor(t) % n;
+  const j = (i + 1) % n;
+  const f = t - Math.floor(t);
   const a = hexToRgb(SECTION_COLORS[i]);
-  const b = hexToRgb(SECTION_COLORS[Math.min(i + 1, max)]);
+  const b = hexToRgb(SECTION_COLORS[j]);
   const c = a.map((v, k) => Math.round(v + (b[k] - v) * f));
   return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 }
@@ -99,7 +105,9 @@ function ElasticCircle({
 
   const geometry = useMemo(() => {
     const geom = new THREE.CircleGeometry(radius, segments);
-    originalPositions.current = geom.attributes.position.array.slice();
+    originalPositions.current = geom.attributes.position
+      ? geom.attributes.position.array.slice()
+      : [];
     return geom;
   }, [radius, segments]);
 
@@ -196,7 +204,10 @@ function ThickLine({
 
     const curve = new THREE.CatmullRomCurve3(points);
     const tubeGeom = new THREE.TubeGeometry(curve, segments, thickness, 8, false);
-    originalPositions.current = tubeGeom.attributes.position.array.slice();
+    // Guard: a degenerate (zero-length) curve can yield no position attribute.
+    originalPositions.current = tubeGeom.attributes.position
+      ? tubeGeom.attributes.position.array.slice()
+      : [];
     return tubeGeom;
   }, [start, end, segments, thickness]);
 
@@ -347,6 +358,7 @@ function ParticleSystem({ circles }) {
 function Scene({ progressRef, pointerEnabled = true }) {
   const { viewport, size } = useThree();
   const worldRef = useRef();
+  const worldRef2 = useRef();
   const frameRef = useRef(0);
   const [linePositions, setLinePositions] = useState({
     line1: { start: [-7, 0.5, 0], end: [-4.2, 0.5, 0] },
@@ -367,6 +379,10 @@ function Scene({ progressRef, pointerEnabled = true }) {
       };
       const kartikRect = measureText(kartikEl);
       const ajrotRect = measureText(ajrotEl);
+
+      // Skip until the text is laid out — a zero-width measurement would
+      // produce a degenerate (zero-length) underline geometry.
+      if (kartikRect.width < 1 || ajrotRect.width < 1) return;
 
       const kartikY =
         -(kartikRect.bottom / size.height) * viewport.height +
@@ -410,6 +426,11 @@ function Scene({ progressRef, pointerEnabled = true }) {
   useFrame(() => {
     if (worldRef.current) {
       worldRef.current.position.x = -progressRef.current * SECTION_SPACING;
+    }
+    if (worldRef2.current) {
+      // Second copy sits exactly one loop ahead so shapes wrap seamlessly.
+      worldRef2.current.position.x =
+        -progressRef.current * SECTION_SPACING + LOOP_UNITS * SECTION_SPACING;
     }
     frameRef.current += 1;
     if (frameRef.current % 6 === 0) {
@@ -473,11 +494,12 @@ function Scene({ progressRef, pointerEnabled = true }) {
     ...extraCircles.map((c) => ({ position: c.position, radius: c.radius })),
   ];
 
-  return (
-    <group ref={worldRef}>
+  // Decorative shapes, rendered once per world copy so they loop seamlessly.
+  const renderShapes = (p) => (
+    <>
       {heroCircles.map((circle, idx) => (
         <ElasticCircle
-          key={`hero-${idx}`}
+          key={`${p}-hero-${idx}`}
           position={circle.position}
           radius={circle.radius}
           color="#111"
@@ -487,7 +509,7 @@ function Scene({ progressRef, pointerEnabled = true }) {
 
       {devopsCircles.map((circle, idx) => (
         <ElasticCircle
-          key={`devops-${idx}`}
+          key={`${p}-devops-${idx}`}
           position={circle.position}
           radius={circle.radius}
           color={circle.color}
@@ -497,7 +519,7 @@ function Scene({ progressRef, pointerEnabled = true }) {
 
       {extraCircles.map((circle, idx) => (
         <ElasticCircle
-          key={`extra-${idx}`}
+          key={`${p}-extra-${idx}`}
           position={circle.position}
           radius={circle.radius}
           color={circle.color}
@@ -532,24 +554,34 @@ function Scene({ progressRef, pointerEnabled = true }) {
           <meshBasicMaterial color="#9b59b6" />
         </mesh>
       </WobbleShape>
+    </>
+  );
 
-      <ThickLine
-        start={linePositions.line1.start}
-        end={linePositions.line1.end}
-        color="white"
-        thickness={0.07}
-        pointerEnabled={pointerEnabled}
-      />
-      <ThickLine
-        start={linePositions.line2.start}
-        end={linePositions.line2.end}
-        color="white"
-        thickness={0.07}
-        pointerEnabled={pointerEnabled}
-      />
+  return (
+    <>
+      <group ref={worldRef}>
+        {renderShapes("a")}
 
-      <ParticleSystem circles={allColliders} />
-    </group>
+        <ThickLine
+          start={linePositions.line1.start}
+          end={linePositions.line1.end}
+          color="white"
+          thickness={0.07}
+          pointerEnabled={pointerEnabled}
+        />
+        <ThickLine
+          start={linePositions.line2.start}
+          end={linePositions.line2.end}
+          color="white"
+          thickness={0.07}
+          pointerEnabled={pointerEnabled}
+        />
+
+        <ParticleSystem circles={allColliders} />
+      </group>
+
+      <group ref={worldRef2}>{renderShapes("b")}</group>
+    </>
   );
 }
 
@@ -1061,6 +1093,16 @@ export default function App() {
         targetRef.current,
         0.08
       );
+      // Seamless wrap: keep progress within [0, LOOP_UNITS). Teleport the
+      // target by the same amount so the lerp keeps moving in one direction.
+      // (On mobile the target is clamped below LOOP_UNITS, so this never fires.)
+      if (progressRef.current >= LOOP_UNITS) {
+        progressRef.current -= LOOP_UNITS;
+        targetRef.current -= LOOP_UNITS;
+      } else if (progressRef.current < 0) {
+        progressRef.current += LOOP_UNITS;
+        targetRef.current += LOOP_UNITS;
+      }
       setProgress(progressRef.current);
       raf = requestAnimationFrame(tick);
     };
@@ -1088,7 +1130,8 @@ export default function App() {
     const onWheel = (e) => {
       e.preventDefault();
       const delta = e.deltaY * 0.0025;
-      targetRef.current = clamp(targetRef.current + delta, 0, MAX_SECTIONS);
+      // Unclamped — the tick loop wraps it around for infinite scroll.
+      targetRef.current += delta;
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -2017,9 +2060,10 @@ export default function App() {
         className="world-track foreground-track"
         style={{
           transform: `translateX(${-progress * 100}vw)`,
-          width: `${TOTAL_FOREGROUND_WIDTH}vw`,
+          width: `${TOTAL_FOREGROUND_WIDTH * 2}vw`,
         }}
       >
+        {foregroundSections}
         {foregroundSections}
       </div>
 
@@ -2034,7 +2078,12 @@ export default function App() {
               type="button"
               className={`scroll-nav-item${active ? " is-active" : ""}`}
               onClick={() => {
-                targetRef.current = clamp(item.p, 0, MAX_SECTIONS);
+                // Jump to the nearest instance of the target around the loop.
+                const cur = progressRef.current;
+                let t = item.p;
+                while (t - cur > LOOP_UNITS / 2) t -= LOOP_UNITS;
+                while (t - cur < -LOOP_UNITS / 2) t += LOOP_UNITS;
+                targetRef.current = t;
               }}
             >
               {item.label}
@@ -2043,7 +2092,7 @@ export default function App() {
         })}
         <span
           className="scroll-nav-progress"
-          style={{ width: `${(progress / MAX_SECTIONS) * 100}%` }}
+          style={{ width: `${(progress / LOOP_UNITS) * 100}%` }}
         />
       </nav>
 
