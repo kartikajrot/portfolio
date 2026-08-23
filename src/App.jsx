@@ -40,8 +40,8 @@ const AI_ENABLED = false;
 // Muted, warm-neutral palette that morphs smoothly as you scroll
 // (Patrick Heng-inspired). One entry per section in SECTIONS order.
 const SECTION_COLORS = [
-  "#e7d9c7", // hero — warm sand
-  "#d9dcd0", // devops — soft sage
+  "#f83d0c", // hero — original orange
+  "#e8ddc9", // devops — warm oat (clean transition out of the orange)
   "#e6dccc", // competencies + diconium — oat
   "#e1d1c1", // akelius — warm clay
   "#d5d8d1", // amadeus — cool greige
@@ -473,7 +473,7 @@ function Scene({ progressRef, pointerEnabled = true }) {
           key={`hero-${idx}`}
           position={circle.position}
           radius={circle.radius}
-          color={idx % 2 === 0 ? "#cbb9a4" : "#d3c3af"}
+          color="#111"
           pointerEnabled={pointerEnabled}
         />
       ))}
@@ -1126,6 +1126,7 @@ export default function App() {
             <div className="band-sub">2018 - Present</div>
           </div>
           <div className="devops-main">
+            <WiggleTitle textLines={["Senior"]} emphasis />
             <WiggleTitle textLines={["DevOps"]} emphasis />
             <WiggleTitle textLines={["Engineer"]} emphasis />
             <div className="devops-tagline">
@@ -1508,8 +1509,9 @@ export default function App() {
 
       <section className="mobile-section mobile-devops">
         <div className="mobile-title-stack mobile-title-stack--aligned">
-          <div className="mobile-title">DevOps</div>
-          <div className="mobile-title mobile-title--offset">Engineer</div>
+          <div className="mobile-title">Senior</div>
+          <div className="mobile-title mobile-title--offset">DevOps</div>
+          <div className="mobile-title">Engineer</div>
         </div>
         <p className="mobile-lede">
           8+ years architecting cloud platforms, infrastructure strategy, and reliability. Expert in Kubernetes at scale,
