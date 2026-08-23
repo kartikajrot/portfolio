@@ -8,7 +8,8 @@ const SECTION_SPACING = 12;
 const SECTIONS = [
   "hero",
   "devops",
-  "competencies-akelius",
+  "competencies-diconium",
+  "akelius",
   "amadeus",
   "inria-pec",
   "services",
@@ -383,19 +384,23 @@ function Scene({ progressRef, pointerEnabled = true }) {
     { position: [devopsOffset + 5.6, -1.2, 0], radius: 0.45, color: "#111" },
   ];
 
-  const comboOffset = SECTION_SPACING * 2;
-  const amadeusOffset = SECTION_SPACING * 3;
-  const inriaOffset = SECTION_SPACING * 4;
-  const servicesOffset = SECTION_SPACING * 5;
-  const keepOffset = SECTION_SPACING * 6;
-  const creativeOffset = SECTION_SPACING * 7;
-  const philosophyOffset = SECTION_SPACING * 8;
-  const galleryOffset = SECTION_SPACING * 9;
-  const aerialOffset = SECTION_SPACING * 9;
+  const comboOffset = SECTION_SPACING * 2; // competencies + diconium
+  const akeliusOffset = SECTION_SPACING * 3;
+  const amadeusOffset = SECTION_SPACING * 4;
+  const inriaOffset = SECTION_SPACING * 5;
+  const servicesOffset = SECTION_SPACING * 6;
+  const keepOffset = SECTION_SPACING * 7;
+  const creativeOffset = SECTION_SPACING * 8;
+  const philosophyOffset = SECTION_SPACING * 9;
+  const galleryOffset = SECTION_SPACING * 10;
+  const aerialOffset = SECTION_SPACING * 10;
 
   const extraCircles = [
     { position: [comboOffset + 7.0, 4.2, 0], radius: 2.0, color: "#9bb8c9" },
     { position: [comboOffset + 7.8, -2.4, 0], radius: 1.8, color: "#111" },
+    { position: [akeliusOffset + 3.0, 3.4, 0], radius: 2.4, color: "#ffa726" },
+    { position: [akeliusOffset + 8.6, -3.0, 0], radius: 2.0, color: "#8a4bdb" },
+    { position: [akeliusOffset + 9.2, 2.2, 0], radius: 0.9, color: "#111" },
     { position: [amadeusOffset + 6.8, -2.4, 0], radius: 1.8, color: "#ff3c16" },
     { position: [amadeusOffset + 4.2, 2.6, 0], radius: 2.2, color: "#ffa726" },
     { position: [inriaOffset + 4.8, 2.4, 0], radius: 2.6, color: "#c661d5" },
@@ -1116,36 +1121,62 @@ export default function App() {
             </div>
           </div>
 
-          <div className="screen-card elastic-ui dense-card akelius-card">
+          <div className="screen-card elastic-ui dense-card diconium-card">
+            <h2>Diconium</h2>
+            <p>Senior Platform Engineer</p>
+            <p className="date-line">May 2026 - Present · Berlin, Germany</p>
+            <div className="dense-block">
+              <h3>Platform &amp; Cloud</h3>
+              <ul>
+                <li>Manage a multi-cluster Rancher (Kubernetes) fleet and its platform operations.</li>
+                <li>Leading migration to AWS Control Tower — Landing Zone, multi-account governance, and org-wide security.</li>
+                <li>Enforce policy-as-code across clusters with Kyverno.</li>
+              </ul>
+            </div>
+            <div className="dense-block">
+              <h3>Event-Driven Data Platform</h3>
+              <ul>
+                <li>Building a self-service data marketplace: owners register and upload datasets from any source (SAP, Oracle, Kafka, RDS) via S3 pre-signed uploads.</li>
+                <li>Consumers get owner-approved downloads or query directly with Athena.</li>
+                <li>Cataloging, ETL, and transformation on AWS Glue; metadata and access control in DynamoDB.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="screen simple-screen akelius-screen">
+          <div className="screen-card elastic-ui dense-card akelius-card akelius-solo">
             <h2>Akelius</h2>
             <p>DevOps Specialist</p>
-            <p className="date-line">October 2021 - Present · Berlin, Germany</p>
-            <div className="dense-block">
-              <h3>Platform Vision & Architecture</h3>
-              <ul>
-                <li>Defined and owned Kubernetes platform strategy across 22 AKS/EKS clusters: lifecycle, upgrades, node pools, ingress, Kong, CoreDNS, Fluent Bit, cert-manager, Kyverno, and KEDA; enabled 40+ engineers and reduced onboarding from 2 weeks to 2 days.</li>
-                <li>Led AWS → Azure consolidation across 62 applications with zero downtime, reducing annual cloud spend by 39% (€271k) after securing C-level buy-in.</li>
-                <li>Designed multi-cloud Terraform foundations for networking, IAM governance, and security patterns adopted across AWS and Azure.</li>
-                <li>Standardized self-service GitOps using FluxCD and Kustomize base/overlay patterns, reducing release lead time by 60%.</li>
-                <li>Led Auth0 → Keycloak migration end-to-end (PoC to rollout), reshaping identity architecture and zero-trust adoption.</li>
-                <li>Defined AI infra roadmap: deployed KubeAI + vLLM endpoints (Llama/Mistral) for 800 users, supporting analytics across 20K+ residential units.</li>
-              </ul>
-            </div>
-            <div className="dense-block">
-              <h3>Observability & Platform Engineering Excellence</h3>
-              <ul>
-                <li>Architected observability stack from scratch (Prometheus, Grafana, Datadog, ELK, DCGM exporter), defined SLIs/SLOs, and added burn-rate alerting; reduced alert noise by 70% and MTTR by 45%.</li>
-                <li>Led org-wide GitOps adoption after FluxCD vs ArgoCD evaluation; made GitOps default across 22 clusters.</li>
-                <li>Consolidated CI/CD into centralized Jenkins with self-hosted Linux/macOS runners and integrated Snyk + SonarQube for 50+ production deployments/week.</li>
-              </ul>
-            </div>
-            <div className="dense-block">
-              <h3>Team Leadership & Developer Experience</h3>
-              <ul>
-                <li>Led platform engineers with direct line management and production pairing; grew junior engineers to mid-level with zero voluntary attrition.</li>
-                <li>Established platform standards across 9 development teams for GitOps, security, observability, and CI/CD.</li>
-                <li>Applied product mindset to platform roadmap using developer interviews and adoption-impact prioritization.</li>
-              </ul>
+            <p className="date-line">October 2021 - April 2026 · Berlin, Germany</p>
+            <div className="akelius-solo-grid">
+              <div className="dense-block">
+                <h3>Platform Vision &amp; Architecture</h3>
+                <ul>
+                  <li>Defined and owned Kubernetes platform strategy across 22 AKS/EKS clusters: lifecycle, upgrades, node pools, ingress, Kong, CoreDNS, Fluent Bit, cert-manager, Kyverno, and KEDA; enabled 40+ engineers and reduced onboarding from 2 weeks to 2 days.</li>
+                  <li>Led AWS → Azure consolidation across 62 applications with zero downtime, reducing annual cloud spend by 39% (€271k) after securing C-level buy-in.</li>
+                  <li>Designed multi-cloud Terraform foundations for networking, IAM governance, and security patterns adopted across AWS and Azure.</li>
+                  <li>Standardized self-service GitOps using FluxCD and Kustomize base/overlay patterns, reducing release lead time by 60%.</li>
+                  <li>Led Auth0 → Keycloak migration end-to-end (PoC to rollout), reshaping identity architecture and zero-trust adoption.</li>
+                  <li>Defined AI infra roadmap: deployed KubeAI + vLLM endpoints (Llama/Mistral) for 800 users, supporting analytics across 20K+ residential units.</li>
+                </ul>
+              </div>
+              <div className="dense-block">
+                <h3>Observability &amp; Platform Engineering</h3>
+                <ul>
+                  <li>Architected observability stack from scratch (Prometheus, Grafana, Datadog, ELK, DCGM exporter), defined SLIs/SLOs, and added burn-rate alerting; reduced alert noise by 70% and MTTR by 45%.</li>
+                  <li>Led org-wide GitOps adoption after FluxCD vs ArgoCD evaluation; made GitOps default across 22 clusters.</li>
+                  <li>Consolidated CI/CD into centralized Jenkins with self-hosted Linux/macOS runners and integrated Snyk + SonarQube for 50+ production deployments/week.</li>
+                </ul>
+              </div>
+              <div className="dense-block">
+                <h3>Team Leadership &amp; Developer Experience</h3>
+                <ul>
+                  <li>Led platform engineers with direct line management and production pairing; grew junior engineers to mid-level with zero voluntary attrition.</li>
+                  <li>Established platform standards across 9 development teams for GitOps, security, observability, and CI/CD.</li>
+                  <li>Applied product mindset to platform roadmap using developer interviews and adoption-impact prioritization.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -1402,6 +1433,7 @@ export default function App() {
       <section className="screen simple-screen" />
       <section className="screen simple-screen" />
       <section className="screen simple-screen" />
+      <section className="screen simple-screen" />
       <section className="screen services-screen" />
       <section className="screen keep-screen" />
       <section className="screen creative-screen" />
@@ -1456,8 +1488,21 @@ export default function App() {
 
       <section className="mobile-section">
         <div className="mobile-card">
+          <h2>Diconium · Senior Platform Engineer</h2>
+          <p className="date-line">May 2026 – Present · Berlin</p>
+          <ul>
+            <li>Manage a multi-cluster Rancher (Kubernetes) fleet and platform operations.</li>
+            <li>Leading migration to AWS Control Tower — Landing Zone, multi-account governance, org-wide security.</li>
+            <li>Enforce policy-as-code across clusters with Kyverno.</li>
+            <li>Building a self-service data marketplace: owners upload datasets from any source (SAP, Oracle, Kafka, RDS) via S3 pre-signed uploads; consumers get owner-approved downloads or query with Athena — cataloging &amp; ETL on Glue, metadata in DynamoDB.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="mobile-section">
+        <div className="mobile-card">
           <h2>Akelius · DevOps Specialist</h2>
-          <p className="date-line">Oct 2021 – Present · Berlin</p>
+          <p className="date-line">Oct 2021 – Apr 2026 · Berlin</p>
           <ul>
             <li>Owned Kubernetes platform strategy across 22 AKS/EKS clusters and internal tooling stack.</li>
             <li>Cut app onboarding from 2 weeks to 2 days while supporting 100K+ users.</li>
