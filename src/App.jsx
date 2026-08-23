@@ -28,6 +28,14 @@ const TOTAL_BACKGROUND_WIDTH =
   SECTIONS.length * SCREEN_WIDTH - TIGHT_BACKGROUND_COUNT * TIGHT_AMOUNT;
 const MAX_SECTIONS = TOTAL_FOREGROUND_WIDTH / SCREEN_WIDTH - 1;
 
+// "Talk to my AI" voice feature (ElevenLabs Conversational AI).
+// Disabled for now because the free ElevenLabs tier only allows ~10–15 min of
+// call time per month. The full implementation is preserved below (the
+// useConversation hook, aiXxx state/effects, handlers, and the modal) — to
+// re-enable, flip this to true. No voice session can start while it's false,
+// so no ElevenLabs usage/cost is incurred.
+const AI_ENABLED = false;
+
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -1046,6 +1054,7 @@ export default function App() {
             </p>
           </div>
 
+          {AI_ENABLED && (
           <div className="hero-footer">
             <button
               className="ai-cta clickable"
@@ -1055,6 +1064,7 @@ export default function App() {
               Talk to my AI <span className="ai-beta-badge">Beta</span>
             </button>
           </div>
+          )}
 
 
       </section>
@@ -1408,6 +1418,7 @@ export default function App() {
           <h1>KARTIK</h1>
           <h1>AJROT</h1>
           <p>CREATIVE CLOUD ENGINEER<br />BASED IN BERLIN</p>
+          {AI_ENABLED && (
           <div className="mobile-hero-footer">
             <button
               className="ai-cta clickable"
@@ -1417,6 +1428,7 @@ export default function App() {
               Talk to my AI <span className="ai-beta-badge">Beta</span>
             </button>
           </div>
+          )}
         </div>
       </section>
 
@@ -1748,7 +1760,7 @@ export default function App() {
     setAiMessages([]);
   };
 
-  const aiModal = showAiModal ? (
+  const aiModal = AI_ENABLED && showAiModal ? (
     <div className="ai-modal" onClick={() => setShowAiModal(false)}>
       <div className="ai-modal-card" onClick={(e) => e.stopPropagation()}>
         <button
