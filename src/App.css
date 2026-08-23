@@ -1515,7 +1515,7 @@ canvas {
 }
 
 .mobile-hero-text h1 {
-  font-size: clamp(68px, 28vw, 114px);
+  font-size: clamp(52px, 21vw, 104px);
   line-height: 0.95;
   margin: 0;
 }
