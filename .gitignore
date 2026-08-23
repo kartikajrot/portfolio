@@ -7,3 +7,11 @@ dist
 .vscode
 .idea
 public/videos
+
+# SSH keys / credentials — never commit these
+config
+github
+github.pub
+*.pem
+id_ed25519*
+id_rsa*
