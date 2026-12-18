@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><base href="../"><title>Cover check</title>
+<!-- Dev page: every tape cover at rail size, open it at /script/cover-check.html. The red band marks where the film strip crosses in front of tapes 4, 7 and 10 (right side). -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Playfair+Display:ital,wght@1,900&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="extras.css">
+<style>html,body{height:auto;overflow:auto}body{background:#f3efe6;padding:20px;display:grid;grid-template-columns:repeat(var(--cols,2),var(--w,600px));gap:20px}.card{position:relative;width:var(--w,600px)}.film{position:absolute;z-index:9;top:0;bottom:0;left:var(--fx,78%);width:12%;background:rgba(255,0,0,.22);pointer-events:none}</style>
+</head><body>
+<script src="kcovers.js"></script>
+<script>
+const q = new URLSearchParams(location.search), only = q.get("t");
+document.body.style.setProperty("--cols", q.get("cols") || 2);
+if (q.get("w")) document.body.style.setProperty("--w", q.get("w") + "px");
+document.body.insertAdjacentHTML("beforeend", KSTORIES.map((s, i) => (only && !only.split(",").includes(String(i + 1))) ? "" : `<article class="card"><div class="shot"><div class="flipper"><div class="face front">${s.cover}<span class="tapeno">Tape ${String(i + 1).padStart(2, "0")}</span><button class="key note" type="button"><i></i><span>Hear it</span></button><button class="read" type="button">Read it</button>${[3, 6, 9].includes(i) ? '<i class="film"></i>' : ""}</div></div></div></article>`).join(""));
+</script>
+</body></html>

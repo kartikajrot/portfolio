@@ -1,12 +1,14 @@
 node_modules
 .DS_Store
 dist
+legacy/node_modules
+legacy/dist
 .env
 .env.local
 .env.*
 .vscode
 .idea
-public/videos
+legacy/public/videos
 
 # SSH keys / credentials — never commit these
 config

@@ -1,0 +1,98 @@
+[
+ [
+  "Hey stranger. Thanks for picking up the pencil.",
+  "I'm Kartik, and this tape starts in Chandigarh.",
+  "Punjab Engineering College. A degree in Electronics and Communication, class of 2018.",
+  "I came for circuits and signals.",
+  "I left knowing I loved building systems more than anything I could solder.",
+  "Hit play on the next tape. It gets less blurry, I promise."
+ ],
+ [
+  "Somewhere in college, I landed a research internship at Inria, in Sophia Antipolis, just outside Nice.",
+  "The project was computer vision for Alzheimer's patients.",
+  "We used kinetic sensor data to recognise daily activities, like making tea or walking across a room.",
+  "Sequence models, sensor fusion, and evenings on the Promenade des Anglais.",
+  "It taught me that real data is never as clean as the paper says."
+ ],
+ [
+  "June 2018. My first real job, Software Engineer at Amadeus in Bangalore.",
+  "Chandigarh to Bangalore, one boarding pass, one very big city.",
+  "Amadeus runs the systems airlines and travel agents use every second.",
+  "I built backend services and automation in Python and Java,",
+  "and upgraded the Apache and JBoss fleet for PCI-DSS, on systems handling ten million transactions a day.",
+  "Ninety-nine point nine nine percent uptime. The other point zero one stays between us."
+ ],
+ [
+  "Then I became a Senior Software Engineer.",
+  "Much of my work sat around the service integrator, the bus that carries messages between airlines, hotels, agencies and payments.",
+  "Java and C plus plus, and every booking rides through it.",
+  "We moved more than fifteen high-traffic Java services to OpenShift, and tripled how far they scale.",
+  "And I built a Kubernetes operator in Go, running two hundred Apache instances across five regions, with eighty percent less manual work."
+ ],
+ [
+  "Then, in 2021, I packed one suitcase and bought a one-way ticket.",
+  "Bangalore to Berlin.",
+  "New city, new language, and winters nobody warned me about.",
+  "Mummy, if you're listening, I'm wearing a jacket."
+ ],
+ [
+  "In Berlin I joined Akelius as a DevOps Specialist.",
+  "I owned the Kubernetes platform strategy, twenty-two production clusters across AKS and EKS.",
+  "Forty engineers built on it, and more than a hundred thousand people used what ran there.",
+  "Onboarding a new application went from two weeks to two days.",
+  "I built the observability stack with SLOs, and cut alert noise by seventy percent and recovery time by forty-five.",
+  "Fewer alerts. Better sleep. For everyone."
+ ],
+ [
+  "The big move.",
+  "I made the business case, and won C-level buy-in, to consolidate our cloud from AWS to Azure.",
+  "Sixty-two applications moved, with zero downtime.",
+  "The result, thirty-nine percent off the cloud bill. About two hundred and seventy-one thousand euros a year.",
+  "Along the way, we moved identity from Auth0 to Keycloak, end to end."
+ ],
+ [
+  "Then, AI, on our own terms.",
+  "I led the AI infrastructure roadmap,",
+  "and ran open-weight models inside our own Kubernetes clusters, with KubeAI and vLLM.",
+  "Llama and Mistral, served to eight hundred users, for document classification and predictive maintenance.",
+  "Our data stayed in our clusters. That was the whole point."
+ ],
+ [
+  "After a while, I started asking a different question. Not how, but why.",
+  "So I stepped into product ownership, for Akelius's letting platform.",
+  "Akelius rents out homes across several countries, and wanted one app to run all of it, the way Yardi does.",
+  "Units, tenants, leases, maintenance, all in one place.",
+  "I interviewed users, prioritised by adoption and impact, and line-managed the platform team.",
+  "Nobody quit. I'm choosing to take that personally."
+ ],
+ [
+  "In May 2026, it was time for something new.",
+  "I joined diconium, part of the Volkswagen Group. Hired as a Senior DevOps Engineer, working as Lead Cloud Architect.",
+  "I moved the company's AWS organisation to Control Tower in six months,",
+  "and I run the Rancher clusters, the policies, and the FinOps.",
+  "This tape is still recording."
+ ],
+ [
+  "At diconium, I own the architecture of a data marketplace for Volkswagen.",
+  "Teams publish their datasets once. Others find them, request access, and the owners approve.",
+  "Behind it, an ingest platform on AWS. Presigned uploads to S3, Lambda and Glue to clean and shape, Athena to query, DynamoDB to keep track of who may see what.",
+  "I built the approval workflows and set the CDK and CI/CD blueprint.",
+  "That blueprint became the starting point for what I'm building now."
+ ],
+ [
+  "This is what I'm building right now.",
+  "A governed MCP gateway, so AI agents can use enterprise tools safely.",
+  "Copilot Studio, Azure AI Foundry and AWS agents on one side. Jira, Confluence and more on the other.",
+  "In the middle, the AWS Bedrock AgentCore Gateway, OAuth across identity providers, and a broker that keeps every user's credentials their own.",
+  "I'm the solution architect, and I took it from design to production.",
+  "To be continued."
+ ],
+ [
+  "The toolkit, in one go.",
+  "On the cloud side, AWS and Azure, with Control Tower, landing zones and private networking.",
+  "For infrastructure, Terraform and the AWS CDK. For Kubernetes, Helm, Flux, Argo and Karpenter.",
+  "For AI, the Model Context Protocol, Bedrock and AgentCore, Azure OpenAI, and open models on vLLM.",
+  "And underneath it all, OAuth, Keycloak, policy as code, Grafana, SLOs and FinOps.",
+  "Keep scrolling. The showreel is right below."
+ ]
+]

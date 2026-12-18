@@ -1,0 +1,153 @@
+/* Kartik's additions on top of the original stylesheet: his covers, the keep-scrolling circle, the shelf */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- photo plates ---------- */
+.k-nice .sub { position: absolute; z-index: 2; left: 0; right: 0; top: 26cqw; text-align: center; font: 600 3.4cqw/1 var(--mono); letter-spacing: 1.4cqw; text-indent: 1.4cqw; text-transform: uppercase; color: #fff; text-shadow: 0 .2cqw 1.2cqw rgba(0, 0, 0, .55); }
+.k-nice .word { font-size: 21cqw; top: -1cqw; color: #fff6e6; text-shadow: 0 .3cqw 2.4cqw rgba(120, 50, 0, .35); }
+
+/* ---------- drawn covers (kcovers.js) ---------- */
+.kc svg, .plate svg.over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.plate svg.over { z-index: 2; pointer-events: none; }
+.k-berlin .word { left: 5cqw; right: auto; top: 6cqw; font-size: 24cqw; color: #fff7ea; text-shadow: 0 .3cqw 2cqw rgba(60, 40, 10, .25); }
+
+.k-diconium .word { left: 4cqw; right: auto; top: 3cqw; font-size: 10cqw; color: #ffc145; }
+
+/* ---------- PEC: a circuit board ---------- */
+
+/* ---------- Amadeus: a boarding pass ---------- */
+
+/* ---------- Senior: a terminal ---------- */
+
+@keyframes kBlink { 50% { opacity: 0; } }
+
+/* ---------- YouTube shorts play inside the card, not cropped like Instagram's player ---------- */
+.reel button.reel-out { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 15px; width: 100%; }
+.reel iframe.yt { left: 50%; top: 50%; width: 100%; height: 100%; margin: 0; transform: translate(-50%, -50%); }
+
+/* ---------- Keep scrolling ---------- */
+.keep { display: grid; place-items: center; padding: 12vh var(--edge) 6vh; }
+.keep-circle { position: relative; justify-self: center; width: min(520px, 40vw); transform: rotate(-7deg); aspect-ratio: 1.6; border-radius: 4.4% / 7%; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(53, 50, 111, .55); }
+/* a cassette, Side B: the indigo shell and cream label sit under the canvas the balls fall through */
+.keep-shell { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.keep-circle canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.proof-row .socials { grid-column: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 0; }
+@media (max-width: 760px) {
+  .keep { padding-top: 8vh; }
+  .keep-circle { width: min(360px, 78vw); transform: rotate(-5deg); }
+  .proof-row .socials { grid-column: 1; }
+}
+
+/* ---------- The reading queue ---------- */
+.shelf-sec { position: relative; padding: 24vh var(--edge) 16vh; text-align: center; }
+.shelf-sec header { width: max-content; max-width: 100%; margin: 0 auto; }
+.shelf-sec h2 { font: 300 clamp(2.2rem, 3.8vw, 54px)/1.08 var(--ui); letter-spacing: -.04em; }
+.shelf-sec h2 em { font-family: var(--serif); font-weight: 400; }
+.shelf-sec header p { margin-top: 12px; font-size: clamp(1.05rem, 1.67vw, 24px); line-height: 1.6; letter-spacing: -.02em; color: #666; }
+.shelf-peek { position: absolute; z-index: 5; bottom: 0; left: 0; height: 100%; aspect-ratio: 2 / 3; border-radius: 3px 6px 6px 3px; box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .55); pointer-events: none; opacity: 0; transform: translateY(14px) scale(.94); transform-origin: 50% 100%; transition: left .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, transform .32s cubic-bezier(.22, 1, .36, 1); }
+.shelf-peek.shown { opacity: 1; transform: none; }
+.shelf-peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; transition: opacity .25s ease; }
+.shelf-peek img.on { opacity: 1; }
+.shelf { display: flex; align-items: flex-end; gap: 3px; width: min(1240px, 100%); height: clamp(240px, 36vh, 360px); margin: 56px auto 0; padding: 0 calc(clamp(240px, 36vh, 360px) * .34 + 12px); overflow: hidden; position: relative; z-index: 1;
+  background: linear-gradient(#fff, #fff) no-repeat local; background-position: var(--bl, 0) 0; background-size: var(--bw, 100%) 100%; transition: background-position .32s cubic-bezier(.22, 1, .36, 1), background-size .32s cubic-bezier(.22, 1, .36, 1); }
+.spine { position: relative; flex: 1 1 0; min-width: 0; height: var(--h, 88%); padding: 0; border: 0; background: var(--c, #333); border-radius: 2px 3px 1px 1px; cursor: pointer; overflow: hidden;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, .12), inset 2px 0 0 rgba(255, 255, 255, .08); transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
+.spine:focus-visible { outline: 2px solid #3b7bd8; outline-offset: 2px; }
+.spine.is-on { opacity: 0; }
+.spine-text { position: absolute; inset: 8px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; writing-mode: vertical-rl; font: 600 clamp(8px, .78vw, 11.5px)/1 var(--ui); letter-spacing: .02em; color: var(--sc, #fff); white-space: nowrap; overflow: hidden; }
+.spine-no { position: absolute; top: 7px; left: 50%; translate: -50% 0; font: 700 8.5px/1 var(--mono); color: var(--sc, #fff); }
+.spine-author { font-size: 8.5px; font-weight: 400; opacity: .75; margin-top: 6px; }
+.shelf-base { width: min(1240px, 100%); height: 8px; margin: 0 auto; border-radius: 4px; background: linear-gradient(180deg, #d9d4c8, #bdb7a8); box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .35); }
+.shelf-detail { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; width: min(1240px, 100%); margin: 22px auto 0; font-size: clamp(14px, 1.1vw, 17px); }
+.shelf-detail .badge { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #111; color: #fff; font: 600 11px/1 var(--mono); }
+.shelf-detail .book-cat { font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.shelf-detail .book-title { font-weight: 600; }
+.shelf-detail .book-author { color: #666; }
+
+@media (max-width: 760px) {
+  .shelf { overflow-x: auto; scrollbar-width: none; height: 230px; }
+  .shelf::-webkit-scrollbar { display: none; }
+  .spine { flex: 0 0 28px; }
+}
+
+/* hero: one claim per line */
+.hero h1 .line { display: block; margin-top: .25em; }
+@media (min-width: 761px) { .hero h1 { width: min(31vw, 440px, var(--cas-l, 100vw) - var(--edge) - 24px); font-size: clamp(1.4rem, 2.2vw, 32px); } }
+
+/* closer: the line under the booking button */
+.reach { margin-top: 22px; font-size: 16px; line-height: 1.5; color: #555; }
+.reach a { color: #1a1a1a; }
+
+/* about: a bigger stamp */
+.about .stamp { width: clamp(200px, 19vw, 270px); top: 50%; margin-top: calc(clamp(200px, 19vw, 270px) * -.66); }
+@media (max-width: 1100px) { .about .stamp { width: 200px; top: auto; margin-top: 0; } }
+@media (max-width: 760px) { .about .stamp { width: 170px; } }
+
+/* the last two tapes, stacked below the rail and staggered so the film can wind between them */
+.more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(20px, 3vw, 48px); padding: 0 var(--edge); margin-top: -4vh; }
+.more-slot .card { width: 100%; }
+.more-slot { width: min(47vw, 68vh, 680px); max-width: 100%; }
+.more-slot.a { justify-self: end; }
+.more-slot.b { justify-self: start; }
+.more-slot.a { grid-column: 2; grid-row: 1; }
+.more-slot.b { grid-column: 1; grid-row: 1; margin-top: clamp(260px, 26vw, 460px); }
+@media (max-width: 760px) {
+  .more { grid-template-columns: minmax(0, 1fr); padding-top: 6vh; }
+  .more { margin-top: 0; }
+  .more-slot { width: min(84vw, 100%); justify-self: center !important; }
+  .more-slot.a, .more-slot.b { grid-column: 1; grid-row: auto; }
+  .more-slot.b { margin-top: 90px; }
+}
+
+/* the detail line under the shelf only speaks once a book is picked */
+.shelf-detail { transition: opacity .25s ease; }
+.shelf-detail:not(.shown) { opacity: 0; }
+.about .stamp { left: auto; right: calc(50% + (100% - 160px) * .28 + 44px); }
+@media (max-width: 1100px) { .about .stamp { right: auto; } }
+
+/* 22 clusters: the last four terminal lines type themselves out on hover, or once the tape has been in view */
+.kc-k8s .type { transform-box: fill-box; transform-origin: 100% 50%; }
+.card:hover .kc-k8s .type, .card.live .kc-k8s .type { animation: kType calc(var(--n) * .045s) steps(var(--n)) var(--d) forwards; }
+@keyframes kType { to { transform: scaleX(0); } }
+
+/* a little more air above the about section */
+.about { padding-top: 160px; }
+@media (max-width: 1100px) { .about { padding-top: 110px; } }
+@media (max-width: 760px) { .about { padding-top: 70px; } }
+
+/* ---------- The sketchbook (drawn by sketchbook3d.js) ---------- */
+.sketch-sec { padding: 6vh var(--edge) 4vh; }
+.sk-stage { position: relative; width: min(980px, 76vw); height: min(680px, 52vw, 80vh); margin: -60px auto 0; outline: none; cursor: pointer; touch-action: pan-y; }
+.sk-stage::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 7%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 36, 60, .26), transparent); z-index: -1; }
+.sk-stage:focus-visible { outline: 2px solid #ffc145; outline-offset: 6px; border-radius: 12px; }
+.sk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sk-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 auto; width: min(980px, 76vw); }
+.sk-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e3e0da; background: #fff; font: 400 26px/1 var(--ui); color: #35326f; cursor: pointer; box-shadow: 0 4px 14px -6px rgba(53, 50, 111, .35); transition: transform .2s, opacity .2s; }
+.sk-ctrl button:hover { transform: translateY(-2px); }
+.sk-ctrl button:disabled { opacity: .35; cursor: default; transform: none; }
+.sk-ctrl span { min-width: 130px; font: 500 12px/1 "Geist Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #666; }
+@media (max-width: 760px) {
+  .sk-stage { width: 100vw; height: 86vw; margin: -14px 0 0 calc(50% - 50vw); }
+  .sk-ctrl { width: auto; margin: 6px auto 0; }
+}
+
+/* about, wide screens: the text sits right of centre, and the stamp's top lines up with the heading */
+@media (min-width: 1101px) {
+  .about > div { width: min(46%, 860px); margin: 0 0 0 calc(34% + 20px); }
+  .about .stamp { right: auto; left: calc(80px + (100% - 160px) * .34 + 20px - clamp(200px, 19vw, 270px) - 90px); top: 190px; margin-top: 0; }
+}
+
+/* phones: smaller tape buttons so they cover less of each drawn cover */
+@media (max-width: 760px) {
+  .face .key.note { height: 30px; left: 7px; bottom: 7px; padding: 0 .55rem 0 .3rem; gap: .35rem; font-size: .72rem; }
+  .face .key.note i { width: 20px; height: 20px; }
+  .face .key.note svg { width: 10px; }
+  .read { left: 90px; bottom: 7px; height: 30px; padding: 0 10px; font-size: .72rem; }
+  .tapeno { right: 7px; bottom: 7px; padding: 3px 5px; font-size: 10px; }
+}
+
+/* phones, first screen: a smaller lede and smaller lines under "This is, Kartik." leave the cassette more room */
+@media (max-width: 760px) {
+  .lede { font-size: clamp(14px, 4.1vw, 17px); line-height: 1.3; }
+  .hero h1 .line { font-size: .74em; margin-top: .25em; }
+}
