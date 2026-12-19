@@ -8,7 +8,7 @@
   "Hit play on the next tape. It gets less blurry, I promise."
  ],
  [
-  "Somewhere in college, I landed a research internship at Inria, in Sophia Antipolis, just outside Nice.",
+  "Somewhere in college, I landed a research internship at Inria, in Sophia Antipolis, just outside Nice, France.",
   "The project was computer vision for Alzheimer's patients.",
   "We used kinetic sensor data to recognise daily activities, like making tea or walking across a room.",
   "Sequence models, sensor fusion, and evenings on the Promenade des Anglais.",
@@ -51,7 +51,7 @@
   "Along the way, we moved identity from Auth0 to Keycloak, end to end."
  ],
  [
-  "Then, AI, on our own terms.",
+  "And then, AI, on our own terms.",
   "I led the AI infrastructure roadmap,",
   "and ran open-weight models inside our own Kubernetes clusters, with KubeAI and vLLM.",
   "Llama and Mistral, served to eight hundred users, for document classification and predictive maintenance.",
@@ -59,7 +59,7 @@
  ],
  [
   "After a while, I started asking a different question. Not how, but why.",
-  "So I stepped into product ownership, for Akelius's letting platform.",
+  "So I stepped into product ownership, for Akelius's letting app.",
   "Akelius rents out homes across several countries, and wanted one app to run all of it, the way Yardi does.",
   "Units, tenants, leases, maintenance, all in one place.",
   "I interviewed users, prioritised by adoption and impact, and line-managed the platform team.",
@@ -90,7 +90,7 @@
  [
   "The toolkit, in one go.",
   "On the cloud side, AWS and Azure, with Control Tower, landing zones and private networking.",
-  "For infrastructure, Terraform and the AWS CDK. For Kubernetes, Helm, Flux, Argo and Karpenter.",
+  "For infrastructure, Terraform and the AWS CDK. For Kubernetes, Helm, Flux, Argo and Karpenter. To name a few.",
   "For AI, the Model Context Protocol, Bedrock and AgentCore, Azure OpenAI, and open models on vLLM.",
   "And underneath it all, OAuth, Keycloak, policy as code, Grafana, SLOs and FinOps.",
   "Keep scrolling. The showreel is right below."

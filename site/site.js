@@ -783,7 +783,7 @@
     scripts[i].querySelectorAll("span").forEach((l) => { l.className = ""; });
     scripts[i].style.transform = "translate3d(0, 0, 0)";
     retried = false;
-    voice.src = `assets/audio/note-${i + 1}.m4a?v=10`;
+    voice.src = `assets/audio/note-${i + 1}.m4a?v=12`;
     playing = true;
     startVoice();
     if ("mediaSession" in navigator && window.MediaMetadata) {
